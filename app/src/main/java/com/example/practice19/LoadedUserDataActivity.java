@@ -1,5 +1,6 @@
 package com.example.practice19;
 
+import android.content.Intent;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 
@@ -8,6 +9,11 @@ import androidx.appcompat.app.AppCompatActivity;
 public class LoadedUserDataActivity extends AppCompatActivity {
 
     private MediaPlayer mPlayer;
+    private final Runnable openMain = () -> {
+        Class<?> next = UserStaticInfo.profileId == null ? SignActivity.class : MainActivity.class;
+        startActivity(new Intent(this, next));
+        finish();
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +36,8 @@ public class LoadedUserDataActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        getWindow().getDecorView().postDelayed(openMain,
+                getResources().getInteger(R.integer.twotwo_loaded_time));
 
         if (mPlayer != null) {
             mPlayer.start();
@@ -38,6 +46,7 @@ public class LoadedUserDataActivity extends AppCompatActivity {
 
     @Override
     protected void onPause() {
+        getWindow().getDecorView().removeCallbacks(openMain);
         if (mPlayer != null && mPlayer.isPlaying()) {
             mPlayer.pause();
         }

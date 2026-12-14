@@ -34,9 +34,6 @@ import static com.example.practice19.UserStaticInfo.*;
 
 public class SignActivity extends AppCompatActivity {
 
-    private static final String DATABASE_URL =
-            "https://practice19-sofya-default-rtdb.europe-west1.firebasedatabase.app";
-
     private EditText LoginTextView, PasswordTextView;
     private EditText NewLoginTextView, NewPasswordTextView;
     private EditText NewAgeTextView, NewNameTextView, NewStateTextView;
@@ -285,6 +282,7 @@ public class SignActivity extends AppCompatActivity {
     }
 
     private void goNext(String profileId, String login, String password) {
+        if (isFinishing() || isDestroyed()) return;
         UserStaticInfo.profileId = profileId;
 
         SharedPreferences sp = getSharedPreferences(

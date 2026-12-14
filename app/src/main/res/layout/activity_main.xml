@@ -3,11 +3,46 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <ListView
-        android:id="@+id/listview"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:divider="@android:color/transparent" />
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginEnd="20dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/myProfile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/my_profile" />
+
+            <Button
+                android:id="@+id/signOut"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/sign_out" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/profilesStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/profiles_loading" />
+
+        <ListView
+            android:id="@+id/listview"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="@android:color/transparent" />
+    </LinearLayout>
 
     <FrameLayout
         android:id="@+id/userPanel"
@@ -22,16 +57,8 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="20dp"
             android:background="@drawable/ic_baseline_keyboard_backspace_24"
+            android:contentDescription="@string/back"
             android:onClick="BackToList" />
-
-        <Button
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:layout_gravity="end"
-            android:layout_marginEnd="20dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/ic_baseline_edit_24"
-            android:onClick="EditUser" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -56,6 +83,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 style="@style/BaseContainer" />
+
+            <Button
+                android:id="@+id/sendProfileFile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:onClick="SendFile"
+                android:text="@string/send_profile_file" />
 
         </LinearLayout>
 

@@ -1,50 +1,53 @@
 package com.example.practice19;
 
+import com.google.firebase.database.DataSnapshot;
+
 public class User {
 
-    private String Name;
-    private String State;
-    private int StateSignal;
-    private int Age;
+    private final String profileId;
+    private final String name;
+    private final String state;
+    private final int stateSignal;
+    private final String age;
 
+    private User(String profileId, String name, String state, String age, int stateSignal) {
+        this.profileId = profileId;
+        this.name = name;
+        this.state = state;
+        this.age = age;
+        this.stateSignal = stateSignal;
+    }
 
-    public User(String name, String state, int age, int stateSignal) {
-        Name = name;
-        State = state;
-        Age = age;
-        StateSignal = stateSignal;
+    static User fromSnapshot(DataSnapshot snapshot) {
+        String id = snapshot.getKey();
+        Object name = snapshot.child(UserStaticInfo.NAME).getValue();
+        if (id == null || !snapshot.exists()) return null;
+        Object state = snapshot.child(UserStaticInfo.STATE).getValue();
+        Object age = snapshot.child(UserStaticInfo.AGE).getValue();
+        Object signal = snapshot.child("stateSignal").getValue();
+        return new User(id, name instanceof String ? (String) name : "",
+                state instanceof String ? (String) state : "",
+                age instanceof Number || age instanceof String ? String.valueOf(age) : "",
+                signal instanceof Number ? ((Number) signal).intValue() : -1);
+    }
+
+    public String getProfileId() {
+        return profileId;
     }
 
     public int getStateSignal() {
-        return StateSignal;
+        return stateSignal;
     }
-
-    public void setStateSignal(int stateSignal) {
-        StateSignal = stateSignal;
-    }
-
 
     public String getName() {
-        return Name;
-    }
-
-    public void setName(String name) {
-        Name = name;
+        return name;
     }
 
     public String getState() {
-        return State;
+        return state;
     }
 
-    public void setState(String state) {
-        State = state;
-    }
-
-    public int getAge() {
-        return Age;
-    }
-
-    public void setAge(int age) {
-        Age = age;
+    public String getAge() {
+        return age;
     }
 }
